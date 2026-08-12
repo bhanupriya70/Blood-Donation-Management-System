@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">🩸 Blood Donation</div>
+
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/donor">Donate</a></li>
+        <li><a href="/search">Search</a></li>
+        <li><a href="/request">Request</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<section class="hero">
+
+    <div class="left">
+
+        <h1>Welcome, {{ name }} 👋</h1>
+
+        <p>
+            Thank you for being a part of the Blood Donation Management System.
+            Use the options below to help save lives.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="cards">
+
+    <div class="card">
+        <h2>❤️ Become a Donor</h2>
+        <p>Register yourself as a blood donor.</p>
+        <br>
+        <a href="/donor" class="btn1">Donate</a>
+    </div>
+
+    <div class="card">
+        <h2>🔍 Search Donors</h2>
+        <p>Find donors by blood group and city.</p>
+        <br>
+        <a href="/search" class="btn2">Search</a>
+    </div>
+
+    <div class="card">
+        <h2>🩸 Request Blood</h2>
+        <p>Submit an emergency blood request.</p>
+        <br>
+        <a href="/request" class="btn1">Request</a>
+    </div>
+
+    <div class="card">
+        <h2>🚪 Logout</h2>
+        <p>Securely sign out of your account.</p>
+        <br>
+        <a href="/logout" class="btn2">Logout</a>
+    </div>
+
+</section>
+
+<footer>
+
+    <p>© 2026 Blood Donation Management System</p>
+
+</footer>
+
+</body>
+
+</html>

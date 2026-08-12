@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">🩸 Blood Donation</div>
+
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/search">Search</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+
+</nav>
+
+<h1 style="text-align:center;margin-top:30px;color:#c1121f;">
+    Admin Dashboard
+</h1>
+
+<div class="cards">
+
+    <div class="card">
+        <h2>{{ total_users }}</h2>
+        <p>Total Users</p>
+    </div>
+
+    <div class="card">
+        <h2>{{ total_donors }}</h2>
+        <p>Total Donors</p>
+    </div>
+
+    <div class="card">
+        <h2>{{ total_requests }}</h2>
+        <p>Blood Requests</p>
+    </div>
+
+</div>
+
+<div style="width:95%;margin:auto;">
+
+<h2>Registered Donors</h2>
+
+<table class="result-table">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Blood Group</th>
+<th>Phone</th>
+<th>City</th>
+<th>Actions</th>
+</tr>
+
+{% for donor in donors %}
+
+<tr>
+
+<td>{{ donor[0] }}</td>
+<td>{{ donor[1] }}</td>
+<td>{{ donor[2] }}</td>
+<td>{{ donor[3] }}</td>
+<td>{{ donor[4] }}</td>
+
+<td>
+
+<a href="/edit_donor/{{ donor[0] }}" class="btn2">Edit</a>
+
+<a href="/delete_donor/{{ donor[0] }}"
+class="btn1"
+onclick="return confirm('Delete this donor?')">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br><br>
+
+<h2>Blood Requests</h2>
+
+<table class="result-table">
+
+<tr>
+<th>ID</th>
+<th>Patient</th>
+<th>Blood Group</th>
+<th>Units</th>
+<th>Hospital</th>
+<th>City</th>
+<th>Phone</th>
+<th>Emergency</th>
+</tr>
+
+{% for request in requests %}
+
+<tr>
+
+<td>{{ request[0] }}</td>
+<td>{{ request[1] }}</td>
+<td>{{ request[2] }}</td>
+<td>{{ request[3] }}</td>
+<td>{{ request[4] }}</td>
+<td>{{ request[5] }}</td>
+<td>{{ request[6] }}</td>
+<td>{{ request[7] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+</html>

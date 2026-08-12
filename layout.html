@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Blood Donation Management{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        ❤️ Blood Donation
+    </div>
+
+    <ul>
+
+        <li><a href="/">Home</a></li>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/donor">Become Donor</a></li>
+        <li><a href="/search">Search Donors</a></li>
+        <li><a href="/request">Request Blood</a></li>
+        <li><a href="/logout">Logout</a></li>
+
+    </ul>
+
+</nav>
+
+<div class="content">
+
+{% block content %}
+
+{% endblock %}
+
+</div>
+
+<footer>
+
+<p>
+
+© Blood Donation Management System
+
+</p>
+
+</footer>
+
+</body>
+
+</html>
